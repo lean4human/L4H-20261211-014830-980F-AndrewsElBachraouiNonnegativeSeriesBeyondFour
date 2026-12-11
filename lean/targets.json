@@ -24,6 +24,30 @@
           "value": "本题问在最小部件为奇数的双色分拆级数族中，提高蓝色最小部件的重数下限后，是否还会出现所有系数均非负的情形。原文指出下限为五时，系数有正有负。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree ranges from zero upward. For each admissible multiplicity the constant coefficient and every lower degree vanish, and the coefficient at the multiplicity itself is one.",
+        "correspondence": {
+          "conclusion": "There exists one eligible multiplicity for which every coefficient, including the constant coefficient, is greater than or equal to zero.",
+          "correspondence": "At each degree the Lean summation and product retain all indices through that degree. Higher summands have larger order, and the higher product factors have constant term one with all other terms in larger degrees.",
+          "definitions": "Equation (1.2) uses a sum over odd smallest parts with two numerator products of step two and a squared odd denominator product. The Lean definition realizes each inverse denominator factor by a geometric series over the integers.",
+          "hypotheses": "The first parameter is two and the chosen multiplicity is a positive integer strictly greater than four. The source gives the complex unit disk as the analytic setting for the products and determines the coefficients by expansion at zero.",
+          "reviewer": "site-review-mQdiEoQ5RnbA9kloM-4EIcm57DK_TktOuFVPxsB1tMo",
+          "scope": "This review covers the entire existential question about the series in equation (1.2) at first parameter two. The m equals four conjecture and the reported negative coefficient at m equals five have their own parameter scopes.",
+          "source_statement": "Open Problem 1 in Section 8 on page 10 of arXiv preprint version 2507.09276v1 asks for a positive integer greater than four whose specified C-prime series is positive. Section 1 on page 2 poses the same question."
+        },
+        "dependencies": "The coefficient correspondence uses the defining equation, the infinite product convention and the weak definition of positivity on page 1. The frozen target uses Mathlib formal power series and finite sums and products.",
+        "domains": "The multiplicity, coefficient degree and internal indices are natural numbers. The strict lower bound supplies positivity of the multiplicity. The formal series coefficients are signed integers.",
+        "evidence": {
+          "audit_sha256": "3777699575ccb600f7c66e18ab96855f5146d3de985a07fe1fb892fba36e8b81",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a7f44627cebe42fa71c81ebb9ffea1a67f02e06eb18fe0ab7f1a02a97102d93d"
+        },
+        "nonvacuity": "Five is in the permitted parameter range and every such parameter gives a defined series with a genuine leading coefficient. The existential claim asks for nonnegativity in every degree for one of those parameters.",
+        "preparer": "site-publication-913f427eb8b00bfb4042d5d9584718f371084e74",
+        "reviewer": "site-review-mQdiEoQ5RnbA9kloM-4EIcm57DK_TktOuFVPxsB1tMo",
+        "source_sha256": "e94de0ddf8742a9dd2e8c6e2b96eec711afe8877642b8c3c27bc2d948d46e917",
+        "target_digest": "267ca6aa95b3ff922f1aa817f27b46593eefd39cb426404abd2541b03ed72ace"
+      },
       "source": {
         "authors": [
           "George E. Andrews",
@@ -35,7 +59,7 @@
         "revision": "913f427eb8b00bfb4042d5d9584718f371084e74",
         "sha256": "e94de0ddf8742a9dd2e8c6e2b96eec711afe8877642b8c3c27bc2d948d46e917"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "267ca6aa95b3ff922f1aa817f27b46593eefd39cb426404abd2541b03ed72ace"
     }
   }
