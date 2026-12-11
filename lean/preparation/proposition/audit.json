@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The summation includes index zero. All terms begin at least at the positive multiplicity, and the coefficient at the multiplicity comes from index zero with constant product coefficient one.",
+      "clause": "coefficient-series",
+      "conclusion": "Taking the degree coefficient of the truncated sum gives the C-prime coefficient in equation (1.2) at first parameter two.",
+      "definitions": "The Lean indeterminate is the formal series X over the integers. The initial shift exponent is the multiplicity multiplied by the odd number obtained by doubling the summation index and adding one.",
+      "dependencies": "If the summation index exceeds the coefficient degree, its initial shift already exceeds that degree for positive multiplicity. Formal power series multiplication preserves this degree bound.",
+      "hypotheses": "The source takes the expansion at zero in the open unit disk. Each denominator factor has constant term one and admits the same formal inverse over the integers.",
+      "nonvacuity": "For every admissible multiplicity the lowest-degree summand starts at that multiplicity with nonzero coefficient, so the coefficient extraction describes a genuine series.",
+      "quantifiers": "For each admissible multiplicity and natural degree, extract the coefficient at that degree. The summation index and product index range independently.",
+      "scope_and_credit": "The definition comes from Andrews and El Bachraoui, Section 1, page 1, equation (1.2). The summation index on the right is renamed to distinguish it from the coefficient degree on the left.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product includes index zero. Every factor has constant coefficient one, and a factor beyond the degree cutoff has no nonconstant contributions at or below that degree.",
+      "clause": "products-and-parameter",
+      "conclusion": "The first two factors represent the paired q-Pochhammer numerator. Squaring the geometric factor represents the squared denominator, and the Lean call fixes the first parameter to two.",
+      "definitions": "After specialization to first parameter two, the two numerator exponents at product index zero are twice the summation index plus two and twice the summation index plus four. The reciprocal exponent there is twice the summation index plus one. All three advance by two at each product step.",
+      "dependencies": "For a product index above the target degree, every positive exponent in every factor is above that degree. This gives the same coefficient as the full product under the formal expansion.",
+      "hypotheses": "The reciprocal exponent is positive at every retained index. The divisibility test thus gives coefficient one exactly at nonnegative multiples of that exponent, as required by the geometric expansion.",
+      "nonvacuity": "All the reciprocal exponents are positive even at the smallest summation and product indices. The products therefore determine an integer coefficient in each degree.",
+      "quantifiers": "For each retained summation index and each product index, the two numerator factors and the two reciprocal factors contribute to the fixed-degree coefficient.",
+      "scope_and_credit": "The product convention is on page 1. Section 2, Definition 1, identifies the multiplicity as the minimum blue count of the odd smallest part. The target directly uses the generating series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree zero is included and its coefficient equals zero. The bound admits five and excludes four. The paper reports a negative coefficient at degree 688 for multiplicity five.",
+      "clause": "existential-nonnegativity",
+      "conclusion": "The Lean proposition asserts the affirmative existence claim for Open Problem 1. Its negation would require a negative coefficient for every integer multiplicity above four.",
+      "definitions": "The paper calls a series positive when every nonnegative degree has coefficient at least zero. The frozen statement uses that weak integer inequality.",
+      "dependencies": "The inference uses the coefficient expansion in equation (1.2) and the definition of positivity on page 1. The displayed definition uses only Mathlib objects and operations.",
+      "hypotheses": "The chosen multiplicity is strictly greater than four and hence positive. The first series parameter is fixed to two for every coefficient.",
+      "nonvacuity": "The multiplicity domain contains every integer from five onward. The example at five eliminates that single candidate, leaving the existence question over the remaining candidates.",
+      "quantifiers": "The existential choice of one natural multiplicity precedes the universal quantifier over every natural coefficient degree.",
+      "scope_and_credit": "Andrews and El Bachraoui pose the existence question in Section 1 on page 2 and name it Open Problem 1 in Section 8 on page 10. Their Conjecture 2 fixes multiplicity four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a7f44627cebe42fa71c81ebb9ffea1a67f02e06eb18fe0ab7f1a02a97102d93d",
+  "repository": "lean4human/L4H-20261211-014830-980F-AndrewsElBachraouiNonnegativeSeriesBeyondFour",
+  "reviewer_operation": "site-review-mQdiEoQ5RnbA9kloM-4EIcm57DK_TktOuFVPxsB1tMo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 8, Open Problem 1 on page 10 and the equivalent request in the introduction on page 2 specify one multiplicity above four, with first parameter two and every nonnegative coefficient degree. Page 1 defines positivity and the product expansion in equation (1.2). The three anchored clauses account for the coefficient construction, the product and its specialization, and the full existence and nonnegativity statement. The partition interpretation follows from Section 2 and the reported negative coefficient at multiplicity five is context about one candidate.",
+  "source_digest": "e94de0ddf8742a9dd2e8c6e2b96eec711afe8877642b8c3c27bc2d948d46e917",
+  "target_id": "proposition"
+}

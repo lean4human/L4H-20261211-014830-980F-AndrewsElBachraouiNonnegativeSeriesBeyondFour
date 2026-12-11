@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $m$, define the coefficients $C'(2,m,n)$ by the expansion at $q=0$\n\n$$\\sum_{n\\ge 0} C'(2,m,n)q^n=\\sum_{j\\ge 0} q^{m(2j+1)}\\frac{(q^{2j+2},q^{2j+4};q^2)_\\infty}{(q^{2j+1};q^2)_\\infty^2}.$$",
+      "id": "coefficient-series",
+      "lean_fragment": "  let q : PowerSeries ℤ := PowerSeries.X\n  let geom (d : ℕ) : PowerSeries ℤ :=\n    PowerSeries.mk fun t => if d ∣ t then 1 else 0\n  let cTrunc (k m n : ℕ) : PowerSeries ℤ :=\n    Finset.sum (Finset.range (n + 1)) (fun j =>\n      q ^ (m * (2 * j + 1)) *\n        Finset.prod (Finset.range (n + 1)) (fun i =>\n          (1 - q ^ (2 * j + 2 + 2 * i)) *\n          (1 - q ^ (2 * j + 2 * k + 2 * i)) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper takes $q$ complex with $|q|<1$ and uses the infinite q-Pochhammer products\n\n$$ (a;q)_\\infty=\\prod_{i=0}^{\\infty}(1-aq^i),\\qquad (a,b;q)_\\infty=(a;q)_\\infty(b;q)_\\infty. $$\n\nThe question fixes $k=2$ in the defining series. Its coefficient inequality is weak and includes the constant coefficient at $n=0$. In the partition interpretation, $m$ is the minimum number of blue occurrences of the odd smallest part.",
+      "id": "products-and-parameter",
+      "lean_fragment": "  let geom (d : ℕ) : PowerSeries ℤ :=\n    PowerSeries.mk fun t => if d ∣ t then 1 else 0\n  let cTrunc (k m n : ℕ) : PowerSeries ℤ :=\n    Finset.sum (Finset.range (n + 1)) (fun j =>\n      q ^ (m * (2 * j + 1)) *\n        Finset.prod (Finset.range (n + 1)) (fun i =>\n          (1 - q ^ (2 * j + 2 + 2 * i)) *\n          (1 - q ^ (2 * j + 2 * k + 2 * i)) *\n          geom (2 * j + 1 + 2 * i) ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a positive integer $m>4$ such that $C'(2,m,n)\\ge 0$ for every integer $n\\ge 0$?",
+      "id": "existential-nonnegativity",
+      "lean_fragment": "          geom (2 * j + 1 + 2 * i) ^ 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-913f427eb8b00bfb4042d5d9584718f371084e74",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition represents the defining series over the integers and extracts each coefficient from a finite truncation that preserves the requested degree. It retains the choice of one multiplicity for all degrees.",
+      "credit": "George E. Andrews and Mohamed El Bachraoui defined the series and asked Open Problem 1 in their 2025 preprint Certain positive q-series and inequalities for two-color partitions.",
+      "motivation": "The paper finds nonnegative coefficients for several small multiplicities and reports a negative coefficient at multiplicity five. The open question asks whether any multiplicity threshold greater than four gives nonnegativity in every degree.",
+      "statement": "For a positive integer $m$, define the coefficients $C'(2,m,n)$ by the expansion at $q=0$\n\n$$\\sum_{n\\ge 0} C'(2,m,n)q^n=\\sum_{j\\ge 0} q^{m(2j+1)}\\frac{(q^{2j+2},q^{2j+4};q^2)_\\infty}{(q^{2j+1};q^2)_\\infty^2}.$$\n\nDoes there exist a positive integer $m>4$ such that $C'(2,m,n)\\ge 0$ for every integer $n\\ge 0$?",
+      "title": "Nonnegative two-color partition coefficients beyond multiplicity threshold four"
+    },
+    "zh": {
+      "contribution": "冻结命题在整数形式幂级数中定义系数，通过保留所取次数的有限截断逐次提取系数，并要求同一个重数下限适用于所有次数。",
+      "credit": "George E. Andrews 与 Mohamed El Bachraoui 在二〇二五年的预印本中定义了该级数，并在第八节提出开放问题一。",
+      "motivation": "原文给出若干较小重数下限的非负性结果，并报告下限为五时出现负系数。作者询问是否存在一个大于四的重数下限，使每个次数的系数都非负。",
+      "statement": "对正整数 $m$，由下式在 $q=0$ 处的幂级数展开定义系数 $C'(2,m,n)$\n\n$$\\sum_{n\\ge 0} C'(2,m,n)q^n=\\sum_{j\\ge 0} q^{m(2j+1)}\\frac{(q^{2j+2},q^{2j+4};q^2)_\\infty}{(q^{2j+1};q^2)_\\infty^2}.$$\n\n是否存在正整数 $m>4$，使得对每个非负整数 $n$ 都有 $C'(2,m,n)\\ge 0$？",
+      "title": "双色分拆级数在重数下限超过四时的系数非负性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-014830-980F-AndrewsElBachraouiNonnegativeSeriesBeyondFour",
+  "review_scope": {
+    "boundary_cases": "The degree ranges from zero upward. For each admissible multiplicity the constant coefficient and every lower degree vanish, and the coefficient at the multiplicity itself is one.",
+    "correspondence": {
+      "conclusion": "There exists one eligible multiplicity for which every coefficient, including the constant coefficient, is greater than or equal to zero.",
+      "correspondence": "At each degree the Lean summation and product retain all indices through that degree. Higher summands have larger order, and the higher product factors have constant term one with all other terms in larger degrees.",
+      "definitions": "Equation (1.2) uses a sum over odd smallest parts with two numerator products of step two and a squared odd denominator product. The Lean definition realizes each inverse denominator factor by a geometric series over the integers.",
+      "hypotheses": "The first parameter is two and the chosen multiplicity is a positive integer strictly greater than four. The source gives the complex unit disk as the analytic setting for the products and determines the coefficients by expansion at zero.",
+      "reviewer": "site-review-mQdiEoQ5RnbA9kloM-4EIcm57DK_TktOuFVPxsB1tMo",
+      "scope": "This review covers the entire existential question about the series in equation (1.2) at first parameter two. The m equals four conjecture and the reported negative coefficient at m equals five have their own parameter scopes.",
+      "source_statement": "Open Problem 1 in Section 8 on page 10 of arXiv preprint version 2507.09276v1 asks for a positive integer greater than four whose specified C-prime series is positive. Section 1 on page 2 poses the same question."
+    },
+    "dependencies": "The coefficient correspondence uses the defining equation, the infinite product convention and the weak definition of positivity on page 1. The frozen target uses Mathlib formal power series and finite sums and products.",
+    "domains": "The multiplicity, coefficient degree and internal indices are natural numbers. The strict lower bound supplies positivity of the multiplicity. The formal series coefficients are signed integers.",
+    "nonvacuity": "Five is in the permitted parameter range and every such parameter gives a defined series with a genuine leading coefficient. The existential claim asks for nonnegativity in every degree for one of those parameters.",
+    "preparer": "site-publication-913f427eb8b00bfb4042d5d9584718f371084e74",
+    "reviewer": "site-review-mQdiEoQ5RnbA9kloM-4EIcm57DK_TktOuFVPxsB1tMo",
+    "source_sha256": "e94de0ddf8742a9dd2e8c6e2b96eec711afe8877642b8c3c27bc2d948d46e917",
+    "target_digest": "267ca6aa95b3ff922f1aa817f27b46593eefd39cb426404abd2541b03ed72ace"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George E. Andrews",
+      "Mohamed El Bachraoui"
+    ],
+    "locator": "Section 8, page 10, Open Problem 1. Also posed in Section 1 on page 2. The coefficient definition is in equation (1.2) on page 1.",
+    "path": "README.md",
+    "prior_credit": "George E. Andrews and Mohamed El Bachraoui posed the question and defined the series in their 2025 paper.",
+    "revision": "913f427eb8b00bfb4042d5d9584718f371084e74",
+    "sha256": "e94de0ddf8742a9dd2e8c6e2b96eec711afe8877642b8c3c27bc2d948d46e917"
+  },
+  "source_digest": "e94de0ddf8742a9dd2e8c6e2b96eec711afe8877642b8c3c27bc2d948d46e917",
+  "sources": {
+    "README.md": {
+      "sha256": "e94de0ddf8742a9dd2e8c6e2b96eec711afe8877642b8c3c27bc2d948d46e917"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let q : PowerSeries ℤ := PowerSeries.X\n  let geom (d : ℕ) : PowerSeries ℤ :=\n    PowerSeries.mk fun t => if d ∣ t then 1 else 0\n  let cTrunc (k m n : ℕ) : PowerSeries ℤ :=\n    Finset.sum (Finset.range (n + 1)) (fun j =>\n      q ^ (m * (2 * j + 1)) *\n        Finset.prod (Finset.range (n + 1)) (fun i =>\n          (1 - q ^ (2 * j + 2 + 2 * i)) *\n          (1 - q ^ (2 * j + 2 * k + 2 * i)) *\n          geom (2 * j + 1 + 2 * i) ^ 2))\n  ∃ m : ℕ, 4 < m ∧ ∀ n : ℕ, 0 ≤ PowerSeries.coeff n (cTrunc 2 m n)\n",
+    "state": "preparing",
+    "target_digest": "267ca6aa95b3ff922f1aa817f27b46593eefd39cb426404abd2541b03ed72ace"
+  },
+  "target_id": "proposition"
+}
